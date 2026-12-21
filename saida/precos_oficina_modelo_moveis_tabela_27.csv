@@ -97,10 +97,10 @@ ALE-75;Banqueta Alecrim;Assento a 75 cm (bar);;Preto fosco;Acabamento;;1560,00;0
 ARD-160;Aparador Ardósia;;160 × 45 × 80;Freijó;Acabamento;;5980,00;04/01/2027;;OK;;4
 ARD-160;Aparador Ardósia;;160 × 45 × 80;Nogueira;Acabamento;;6420,00;04/01/2027;;OK;;4
 ARD-160;Aparador Ardósia;;160 × 45 × 80;Laca colorida;Acabamento;;;04/01/2027;;Sem preço (sob consulta);PDF diz 'sob consulta': pedir preço ao fornecedor.;4
-JUC-01;Poltrona Juçara;;80 × 85 × 90;Grade 1;Tecido;Linho misto e algodão;5290,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
-JUC-01;Poltrona Juçara;;80 × 85 × 90;Grade 2;Tecido;Bouclé e chenille;5640,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
-JUC-01;Poltrona Juçara;;80 × 85 × 90;Grade 3;Tecido;Veludo;6180,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
-JUC-01;Poltrona Juçara;;80 × 85 × 90;Grade 4;Tecido;Linho puro;;04/01/2027;;Indisponível;Lançamento 2027 (incluído depois do fechamento da tabela). Traço no PDF: combinação não é vendida.;5
-JUC-01;Poltrona Juçara;;80 × 85 × 90;Couro;Couro;Couro natural semianilina;7350,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
-CAL-01;Mesa de centro Calcário;;100 × 60 × 35;Freijó;Acabamento;;3780,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
-CAL-01;Mesa de centro Calcário;;100 × 60 × 35;Travertino;Acabamento;;4250,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
+JUC-01;Poltrona Jucara;;80 × 85 × 90;Grade 1;Tecido;Linho misto e algodão;5290,00;04/01/2027;;Revisar;Lançamento 2027, lido por OCR (a página é imagem, sem camada de texto): conferir nome, medidas e valor no PDF.;5
+JUC-01;Poltrona Jucara;;80 × 85 × 90;Grade 2;Tecido;Bouclé e chenille;5640,00;04/01/2027;;Revisar;Lançamento 2027, lido por OCR (a página é imagem, sem camada de texto): conferir nome, medidas e valor no PDF.;5
+JUC-01;Poltrona Jucara;;80 × 85 × 90;Grade 3;Tecido;Veludo;6180,00;04/01/2027;;Revisar;Lançamento 2027, lido por OCR (a página é imagem, sem camada de texto): conferir nome, medidas e valor no PDF.;5
+JUC-01;Poltrona Jucara;;80 × 85 × 90;Grade 4;Tecido;Linho puro;;04/01/2027;;Revisar;Lançamento 2027, lido por OCR (a página é imagem, sem camada de texto): conferir nome, medidas e valor no PDF. Célula sem leitura no OCR (provável traço '-'): confirmar no PDF.;5
+JUC-01;Poltrona Jucara;;80 × 85 × 90;Couro;Couro;Couro natural semianilina;7350,00;04/01/2027;;Revisar;Lançamento 2027, lido por OCR (a página é imagem, sem camada de texto): conferir nome, medidas e valor no PDF.;5
+CAL-01;Mesa de centro Calcario;;100 × 60 × 35;Freijó;Acabamento;;3780,00;04/01/2027;;Revisar;Lançamento 2027, lido por OCR (a página é imagem, sem camada de texto): conferir nome, medidas e valor no PDF.;5
+CAL-01;Mesa de centro Calcario;;100 × 60 × 35;Travertino;Acabamento;;4250,00;04/01/2027;;Revisar;Lançamento 2027, lido por OCR (a página é imagem, sem camada de texto): conferir nome, medidas e valor no PDF.;5

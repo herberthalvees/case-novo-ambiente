@@ -117,7 +117,7 @@ notas(s, "Abertura (30s). Roteiro dos 20 min: problema e achados na amostra (3 m
 # 2 ---------------------------------------------------------------- problema
 s = prs.slides.add_slide(BLANK)
 titulo(s, "O problema não é digitar: é não deixar um preço errado entrar", 2,
-       "Tabela de exemplo (Oficina Modelo Móveis, nº 27): 5 páginas, 14 produtos, 3 layouts diferentes.")
+       "Tabela de exemplo (Oficina Modelo Móveis, nº 27): 5 páginas, 14 produtos, 3 layouts diferentes, e uma página que é só imagem.")
 txt(s, 0.6, 1.95, 6.0, 0.5, "O que a conferência manual precisa pegar", size=20, color=NAVY, bold=True)
 bullets(s, 0.6, 2.5, 6.1, 4.4, [
     "Errata na pág. 4 que sobrescreve um valor da pág. 2 (Cambará couro: 7.490 → 7.940).",
@@ -130,7 +130,7 @@ bullets(s, 6.9, 2.5, 6.0, 4.4, [
     "Traço (—) quer dizer \"não existe\"; \"sob consulta\" quer dizer \"existe, sem preço\".",
     "Item que sai de linha em 31/03/2027.",
     "Preços sem IPI (5%); tecido do cliente = Grade 1 + 8%.",
-    "Lançamentos na pág. 5, com cada célula numa linha, fora da grade do resto.",
+    "Lançamentos na pág. 5: a página é uma imagem, sem texto. Só OCR consegue ler.",
     "Produto só no cabeçalho; as linhas seguintes herdam o nome.",
 ], size=18)
 notas(s, "Ponto central: um erro de preço silencioso custa mais do que o tempo de digitação. "
@@ -253,11 +253,11 @@ notas(s, "Os limites de variação de preço e o que é vermelho ou amarelo são
 s = prs.slides.add_slide(BLANK)
 titulo(s, "Protótipo: o que saiu do PDF de exemplo", 7,
        "Planilha gerada pelo script, sem ajuste manual. Produto, variação e preço, mais status e observação.")
-stats = [("105", "linhas de preço\n(produto × variação)"), ("97", "sem pendência"),
-         ("8", "para conferência\nhumana")]
+stats = [("105", "linhas de preço\n(produto × variação)"), ("91", "sem pendência"),
+         ("14", "para conferência\nhumana")]
 x = 0.7
 for n, l in stats:
-    caixa(s, x, 2.0, 2.2, 1.5, n, l, BLUE if n != "8" else ORANGE, BLUE_L if n != "8" else ORANGE_L, size=15, tsize=36)
+    caixa(s, x, 2.0, 2.2, 1.5, n, l, BLUE if n != "14" else ORANGE, BLUE_L if n != "14" else ORANGE_L, size=15, tsize=36)
     x += 2.45
 rows = [
     ("JAT-02 Grade 2", "R$ 1.389,00", "Revisar: fora do padrão da linha"),
@@ -265,9 +265,10 @@ rows = [
     ("ALE-65 Freijó", "R$ 1.390 até 31/01\nR$ 1.650 depois", "Promoção + preço regular, validade em datas"),
     ("QUA-45 Travertino", "R$ 2.350,00", "Revisar: sem centavos; sai de linha 31/03"),
     ("CAM-01 G4 · IPE-01 couro", "vazio", "Indisponível (—) x Sem preço (sob consulta)"),
+    ("JUC-01 · CAL-01 (pág. 5)", "lidos por OCR", "Revisar: página é imagem; OCR perde acentos"),
 ]
 txt(s, 0.7, 3.8, 6.0, 0.4, "Exemplos de linhas tratadas", size=18, color=NAVY, bold=True)
-tbl = s.shapes.add_table(len(rows) + 1, 3, Inches(0.7), Inches(4.25), Inches(8.1), Inches(2.6)).table
+tbl = s.shapes.add_table(len(rows) + 1, 3, Inches(0.7), Inches(4.2), Inches(8.1), Inches(2.7)).table
 tbl.columns[0].width, tbl.columns[1].width, tbl.columns[2].width = Inches(2.4), Inches(2.1), Inches(3.6)
 for j, h in enumerate(["Item", "Preço na planilha", "Status / motivo"]):
     c = tbl.cell(0, j); c.text = h
@@ -287,7 +288,7 @@ for j in range(3):
             r.font.color.rgb = WHITE; r.font.bold = True
 txt(s, 9.2, 3.8, 3.7, 0.4, "Como funciona", size=18, color=NAVY, bold=True)
 bullets(s, 9.2, 4.25, 3.8, 2.8, [
-    "Lê o texto extraído do PDF.",
+    "Lê o PDF direto; página-imagem passa por OCR.",
     "Normaliza 3 layouts num esquema só.",
     "Aplica errata e promoção por regra.",
     "Valida e marca; nunca corrige em silêncio.",
@@ -324,7 +325,7 @@ for j in range(2):
             r.font.color.rgb = WHITE; r.font.bold = True
 txt(s, 0.6, 4.8, 6.6, 1.2,
     "Ganho (h/mês) = fornecedores × (tempo hoje − tempo com automação). "
-    "Base da hipótese de 0,5 h: na amostra, 8 de 105 linhas (cerca de 8%) pediram revisão humana.",
+    "Base da hipótese de 0,5 h: na amostra, 14 de 105 linhas (cerca de 13%) pediram revisão, 7 delas só por virem de OCR.",
     size=14, color=MUTED)
 caixa(s, 7.7, 1.95, 2.5, 1.5, "60 h → 10 h", "por mês", BLUE, BLUE_L, size=15, tsize=30)
 caixa(s, 10.4, 1.95, 2.5, 1.5, "≈ 50 h/mês", "liberadas (cerca de 83%)", GREEN, GREEN_L, size=15, tsize=30)
@@ -345,7 +346,7 @@ s = prs.slides.add_slide(BLANK)
 titulo(s, "O que o protótipo ainda não resolve", 9, "Honestidade sobre os limites é parte do desenho.")
 bullets(s, 0.6, 1.95, 12.2, 4.8, [
     "As regras de leitura foram escritas para este fornecedor e este layout. Outro fornecedor exige o passo 2 do desenho (a IA ler o layout), que fica para o piloto.",
-    "A extração do texto do PDF aconteceu fora do script. Testei com o texto já extraído; PDF escaneado precisa de OCR e não foi testado.",
+    "A página 5 é imagem e o OCR perde acentos e não leu a célula do traço. Por isso toda a página vai para revisão humana. Um PDF inteiro escaneado não foi testado.",
     "Não compara com a tabela anterior (nº 26), a validação mais forte, porque só há a nº 27.",
     "Nomes de produto com mais de duas palavras na mesma linha do código seriam cortados: limitação conhecida da regra atual.",
     "Os limites de aprovação automática e as cores do semáforo são propostas para o gestor decidir.",

@@ -83,23 +83,49 @@ def norm_medidas(txt: str) -> str:
 # --------------------------------------------------------------------------- leitura
 
 
-def carregar_texto(caminho: Path) -> str:
-    if caminho.suffix.lower() == ".pdf":
-        try:
-            import pdfplumber  # type: ignore
-        except ImportError:  # pragma: no cover
-            sys.exit("Para ler PDF direto instale: pip install pdfplumber "
-                     "(ou passe o .txt com o texto extraído).")
-        with pdfplumber.open(caminho) as pdf:
-            return "\n\n".join((p.extract_text() or "") for p in pdf.pages)
-    return caminho.read_text(encoding="utf-8")
+def carregar_texto(caminho: Path) -> tuple[str, list[dict]]:
+    """Devolve (texto das páginas com texto, blocos de OCR das páginas que são imagem)."""
+    if caminho.suffix.lower() != ".pdf":
+        return caminho.read_text(encoding="utf-8"), []
+    try:
+        import pdfplumber  # type: ignore
+    except ImportError:  # pragma: no cover
+        sys.exit("Para ler PDF direto instale: pip install pdfplumber "
+                 "(ou passe o .txt com o texto extraído).")
+    textos, ocr = [], []
+    with pdfplumber.open(caminho) as pdf:
+        for n, pg in enumerate(pdf.pages, 1):
+            if pg.chars:
+                # use_text_flow segue a ordem de leitura do PDF: sem isso, páginas com
+                # duas colunas saem com as linhas das colunas misturadas.
+                textos.append(pg.extract_text(use_text_flow=True) or "")
+            elif pg.images:
+                ocr.append(ocr_pagina(pg, n))
+    return "\n\n".join(textos), ocr
+
+
+def ocr_pagina(page, numero: int) -> dict:
+    """Página que é só imagem (sem camada de texto): OCR com posição de cada trecho."""
+    try:
+        import numpy as np  # type: ignore
+        from rapidocr_onnxruntime import RapidOCR  # type: ignore
+    except ImportError:
+        return {"pagina": numero, "itens": None, "altura": 0}
+    img = page.to_image(resolution=200).original.convert("RGB")
+    res, _ = RapidOCR()(np.array(img))
+    itens = []
+    for box, txt, conf in res or []:
+        xs = [pt[0] for pt in box]
+        ys = [pt[1] for pt in box]
+        itens.append({"x": min(xs), "y": sum(ys) / len(ys), "t": txt.strip(), "c": float(conf)})
+    return {"pagina": numero, "itens": itens, "altura": img.height}
 
 
 def limpar(texto: str) -> list[str]:
     """Remove escapes de markdown e linhas em branco."""
     linhas = []
     for bruta in texto.splitlines():
-        l = bruta.replace("\\", "").strip()
+        l = bruta.replace("\\", "").replace("(cid:127)", "•").strip()
         if l:
             linhas.append(l)
     return linhas
@@ -109,8 +135,11 @@ def limpar(texto: str) -> list[str]:
 
 
 class Parser:
-    def __init__(self, linhas: list[str]):
+    def __init__(self, linhas: list[str], ocr: list[dict] | None = None):
         self.l = linhas
+        self.ocr = ocr or []
+        self._desc_alvo: list[Linha] | None = None
+        self._desc_mesa = False
         self.rows: list[Linha] = []
         self.meta: dict[str, str] = {}
         self.condicoes: list[str] = []
@@ -139,6 +168,16 @@ class Parser:
         if m:
             self.meta["Tabela nº"] = m.group(1)
             self.meta["Fornecedor"] = m.group(2).strip()
+        else:  # cabeçalho do PDF: "<Fornecedor> TABELA DE PREÇOS Nº 27"
+            m = re.search(r"TABELA DE PREÇOS N[ºO°] (\d+)", txt, re.I)
+            if m:
+                self.meta["Tabela nº"] = m.group(1)
+            topo = self.l[:5]
+            mf = re.match(r"^(.*?)\s+TABELA DE PREÇOS", topo[0] if topo else "", re.I)
+            if mf:  # "<Fornecedor> TABELA DE PREÇOS Nº 27" na mesma linha
+                self.meta["Fornecedor"] = mf.group(1).strip()
+            elif topo and not re.search(r"\d", topo[0]) and any("TABELA DE PREÇOS" in x.upper() for x in topo):
+                self.meta["Fornecedor"] = topo[0]  # nome do fornecedor na 1ª linha, título logo abaixo
         m = re.search(r"Vigência a partir de " + RE_DATA, txt, re.I)
         if m:
             self.vigencia = parse_data(m.group(1))
@@ -204,6 +243,8 @@ class Parser:
                 if l.startswith("•"):
                     self.correcoes.append(l.lstrip("• ").strip())
             i += 1
+        for bloco in self.ocr:
+            self._lancamentos_ocr(bloco)
 
     # ---- estofados (colunas Grade 1..4 + Couro)
     def _estofado(self, l, pend, prod_atual):
@@ -228,8 +269,17 @@ class Parser:
                 palavras = antes.split()
                 produto, config, desc = " ".join(palavras[:2]), " ".join(palavras[2:]), ""
                 prod_atual = (prefixo, produto, desc)
-            self._linha_estofado(codigo, produto, config, med.group(1), desc, depois)
+            novas = self._linha_estofado(codigo, produto, config, med.group(1), desc, depois)
+            self._desc_alvo = novas if not desc else None
             return None, prod_atual
+        if (not m and not pend and self._desc_alvo and prod_atual
+                and not l.startswith(("Preços", "Código", "Almofadas", "continua", "Oficina", "Documento", "Estofados"))):
+            # PDF real: a descrição vem na linha seguinte à primeira configuração
+            for r in self._desc_alvo:
+                r.descricao = l
+            prod_atual = (prod_atual[0], prod_atual[1], l)
+            self._desc_alvo = None
+            return pend, prod_atual
         if pend and not m:
             med = RE_MEDIDAS.search(l)
             if med:  # linha de configuração sem código (vem depois do cabeçalho)
@@ -245,15 +295,17 @@ class Parser:
         return pend, prod_atual
 
     def _linha_estofado(self, codigo, produto, config, medidas, desc, depois):
-        valores = re.findall(r"(" + RE_PRECO + r"|—|sob consulta)", depois)
+        valores = re.findall(r"(" + RE_PRECO + r"|(?<!\S)[—–-](?!\S)|sob consulta)", depois)
         cols = ["Grade 1", "Grade 2", "Grade 3", "Grade 4", "Couro"]
         if len(valores) != len(cols):
             self.aviso(f"{codigo}: esperava {len(cols)} valores e achei {len(valores)} "
                        f"({depois.strip()!r}); linha enviada para revisão.")
+        novas = []
         for j, col in enumerate(cols):
             v = valores[j] if j < len(valores) else None
-            self.rows.append(self._nova(codigo, produto, config, norm_medidas(medidas),
-                                        col, v, desc))
+            novas.append(self._nova(codigo, produto, config, norm_medidas(medidas), col, v, desc))
+        self.rows.extend(novas)
+        return novas
 
     def _nova(self, codigo, produto, config, medidas, variacao, valor, desc=""):
         tipo = "Couro" if variacao == "Couro" else ("Tecido" if variacao.startswith("Grade") else "Acabamento")
@@ -265,7 +317,7 @@ class Parser:
     def _valor(self, r: Linha, valor):
         if valor is None:
             r.status, r.observacao = STATUS_REVISAR, "Valor não localizado na linha do PDF."
-        elif valor in ("—", "-"):
+        elif valor in ("—", "–", "-"):
             r.status, r.observacao = STATUS_INDISP, "Traço no PDF: combinação não é vendida."
         elif valor == "sob consulta":
             r.status, r.observacao = STATUS_SEM_PRECO, "PDF diz 'sob consulta': pedir preço ao fornecedor."
@@ -294,8 +346,17 @@ class Parser:
             return mesa, cod
         if "R$" not in l and "sob consulta" not in l:
             m = re.match(r"^(.+?)\s+((?:Tampo|Estrutura|Assento|Duas)\b.*)$", l)
-            if m:
+            if m:  # nome e descrição na mesma linha (texto colado)
                 return (m.group(1).strip(), m.group(2).strip()), cod
+            if mesa and re.match(r"^(?:Tampo|Estrutura|Assento|Duas)\b", l):
+                self._desc_mesa = True  # PDF real: descrição na linha de baixo do nome
+                return (mesa[0], l), cod
+            if mesa and self._desc_mesa and l[:1].islower():
+                self._desc_mesa = False  # continuação da descrição ("preta.")
+                return (mesa[0], mesa[1] + " " + l), cod
+            if len(l.split()) <= 5 and re.match(r"^[A-ZÀ-Ý][^.;:0-9*·]{2,40}$", l):
+                self._desc_mesa = False  # nome do produto em linha própria
+                return (l, ""), cod
             return mesa, cod
         if not (mesa and cod):
             self.aviso(f"Linha de preços sem produto/código associado: {l!r}")
@@ -326,6 +387,7 @@ class Parser:
 
     # ---- lançamentos: PDF extraído em uma célula por linha
     def _lancamentos(self, i):
+        ini = len(self.rows)
         toks = []
         for l in self.l[i:]:
             if l.startswith(("Oficina Modelo Móveis Tabela", "Documento", "Página")):
@@ -361,12 +423,120 @@ class Parser:
                         rot, val = toks[k], toks[k + 1]
                         k += 2
                         self.rows.append(self._nova(codigo, resto, "", medidas, rot, val))
-        for r in self.rows:
-            if r.codigo in ("JUC-01", "CAL-01") and not r.observacao.startswith("Lançamento"):
-                r.observacao = ("Lançamento 2027 (incluído depois do fechamento da tabela). "
-                                + r.observacao).strip()
+        for r in self.rows[ini:]:
+            r.observacao = ("Lançamento 2027 (incluído depois do fechamento da tabela). "
+                            + r.observacao).strip()
         # i -> posição do primeiro token não consumido (rodapé)
         return i + consumido
+
+    # ---- lançamentos em página-imagem: OCR + posição (x, y) para achar a coluna de cada valor
+    def _lancamentos_ocr(self, bloco: dict):
+        pg, itens = bloco["pagina"], bloco["itens"]
+        if itens is None:
+            self.aviso(f"Página {pg} é uma imagem e não há OCR instalado "
+                       "(pip install rapidocr-onnxruntime): conteúdo da página ignorado.")
+            return
+        vocab = self._vocabulario()
+        ini = len(self.rows)
+        corte = 0.9 * bloco["altura"]  # ignora o rodapé
+        itens = [it for it in itens if it["y"] < corte]
+
+        def preco_ocr(t):
+            t = re.sub(r"[^0-9.,]", "", t)
+            m = re.match(r"^(\d{1,3}(?:[.,]\d{3})*)[.,](\d{2})$", t)
+            if not m:
+                return None
+            inteiro = re.sub(r"[.,]", "", m.group(1))
+            return f"{int(inteiro):,}".replace(",", ".") + "," + m.group(2)
+
+        def sem_acento(t):
+            return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+
+        def acentuar(t):  # o OCR perde acentos: recupera os de palavras já vistas no PDF
+            return " ".join(vocab.get(sem_acento(w), w) for w in t.split())
+
+        grades = sorted((it for it in itens if re.fullmatch(r"Grade\s*\d", it["t"], re.I)),
+                        key=lambda it: it["x"])
+        couro = [it for it in itens if re.fullmatch(r"Couro", it["t"], re.I)]
+        cab_grade = [(it["x"], re.sub(r"\s+", " ", it["t"]).title()) for it in grades] + \
+                    [(it["x"], "Couro") for it in couro[:1]]
+        y_grade = statistics.mean(it["y"] for it in grades) if grades else None
+        acab = next((it for it in itens if "acabamento" in sem_acento(it["t"])), None)
+        preco_h = next((it for it in itens if sem_acento(it["t"]) == "preco"), None)
+        codigos = [it for it in itens if re.fullmatch(r"[A-Z]{3}-\d{2,3}", it["t"].replace(" ", ""))]
+
+        def tabela_do(cod):
+            ys = [(y, k) for y, k in ((y_grade, "grade"), (acab["y"] if acab else None, "acab"))
+                  if y is not None and y < cod["y"]]
+            return max(ys)[1] if ys else None
+
+        def dados_da_linha(cod, x_max):
+            linha = [it for it in itens if abs(it["y"] - cod["y"]) <= 30 and it is not cod and it["x"] < x_max]
+            produto = medidas = ""
+            for it in sorted(linha, key=lambda i: i["x"]):
+                if preco_ocr(it["t"]):
+                    continue
+                nums = re.findall(r"\d+", it["t"])
+                if len(nums) == 3 and not re.search(r"[A-Za-z]{3}", it["t"]):
+                    medidas = " × ".join(nums)
+                elif not nums and not produto:
+                    produto = acentuar(it["t"])
+            return produto, medidas
+
+        def marcar(r, nota=""):
+            r.pagina = pg
+            r.status = STATUS_REVISAR
+            r.observacao = ("Lançamento 2027, lido por OCR (a página é imagem, sem camada de texto): "
+                            "conferir nome, medidas e valor no PDF. " + nota + r.observacao).strip()
+
+        for cod in codigos:
+            codigo = cod["t"].replace(" ", "")
+            tab = tabela_do(cod)
+            if tab == "grade" and cab_grade:
+                x_min_col = min(x for x, _ in cab_grade)
+                produto, medidas = dados_da_linha(cod, x_min_col - 60)
+                precos = {}
+                for it in itens:
+                    v = preco_ocr(it["t"])
+                    if v and abs(it["y"] - cod["y"]) <= 30 and it["x"] > x_min_col - 80:
+                        col = min(cab_grade, key=lambda c: abs(c[0] - it["x"]))[1]
+                        if col not in precos or it["c"] > precos[col][1]:
+                            precos[col] = (v, it["c"])
+                for _, col in cab_grade:
+                    v = precos.get(col, (None,))[0]
+                    r = self._nova(codigo, produto, "", medidas, col, v)
+                    nota = "" if v else "Célula sem leitura no OCR (provável traço '-'): confirmar no PDF. "
+                    marcar(r, nota)
+                    if v is None:
+                        r.observacao = r.observacao.replace("Valor não localizado na linha do PDF.", "").strip()
+                    self.rows.append(r)
+            elif tab == "acab" and acab:
+                produto, medidas = dados_da_linha(cod, acab["x"] - 100)
+                rotulos = [it for it in itens if abs(it["x"] - acab["x"]) <= 100 and it["y"] > acab["y"] + 25
+                           and not preco_ocr(it["t"]) and re.search(r"[A-Za-z]{3}", it["t"])]
+                alvo = [it for it in rotulos
+                        if min(codigos, key=lambda c: abs(c["y"] - it["y"])) is cod]
+                for rot in sorted(alvo, key=lambda i: i["y"]):
+                    cand = [it for it in itens if preco_ocr(it["t"]) and abs(it["y"] - rot["y"]) <= 35
+                            and it["x"] > rot["x"] + 200]
+                    v = preco_ocr(min(cand, key=lambda i: abs(i["y"] - rot["y"]))["t"]) if cand else None
+                    r = self._nova(codigo, produto, "", medidas, acentuar(rot["t"]), v)
+                    marcar(r)
+                    self.rows.append(r)
+        n = len(self.rows) - ini
+        self.info(f"Página {pg} é imagem: {n} linhas lidas por OCR e marcadas para revisão humana.")
+
+    def _vocabulario(self) -> dict[str, str]:
+        """palavra sem acento -> palavra acentuada, a partir do texto já lido do PDF."""
+        vocab: dict[str, str] = {}
+        for r in self.rows:
+            for campo in (r.produto, r.variacao, r.configuracao):
+                for w in campo.split():
+                    if re.search(r"[A-Za-zÀ-ÿ]", w):
+                        k = unicodedata.normalize("NFKD", w).encode("ascii", "ignore").decode().lower()
+                        if k not in vocab or any(ord(ch) > 127 for ch in w):
+                            vocab[k] = w
+        return vocab
 
     # ---- aplica errata, promoções, materiais
     def _pos_processar(self):
@@ -597,7 +767,8 @@ def main(argv: list[str]) -> int:
         return 1
     entrada, saida = Path(argv[1]), Path(argv[2])
     saida.mkdir(parents=True, exist_ok=True)
-    p = Parser(limpar(carregar_texto(entrada))).executar()
+    texto, ocr = carregar_texto(entrada)
+    p = Parser(limpar(texto), ocr).executar()
     forn = unicodedata.normalize("NFKD", p.meta.get("Fornecedor", "fornecedor")).encode("ascii", "ignore").decode()
     base = f"precos_{re.sub(r'[^a-z0-9]+', '_', forn.lower()).strip('_')}_tabela_{p.meta.get('Tabela nº', 'x')}"
     gravar_xlsx(p, saida / f"{base}.xlsx")
