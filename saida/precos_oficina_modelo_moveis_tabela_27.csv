@@ -1,0 +1,106 @@
+﻿Código;Produto;Configuração;Medidas (cm);Variação;Tipo de variação;Material / grade;Preço (R$, sem IPI);Válido de;Válido até;Status;Observação;Página
+JAT-01;Sofá Jatobá;2 lugares;180 × 95 × 80;Grade 1;Tecido;Linho misto e algodão;9870,00;04/01/2027;;OK;;2
+JAT-01;Sofá Jatobá;2 lugares;180 × 95 × 80;Grade 2;Tecido;Bouclé e chenille;10540,00;04/01/2027;;OK;;2
+JAT-01;Sofá Jatobá;2 lugares;180 × 95 × 80;Grade 3;Tecido;Veludo;11620,00;04/01/2027;;OK;;2
+JAT-01;Sofá Jatobá;2 lugares;180 × 95 × 80;Grade 4;Tecido;Linho puro;12380,00;04/01/2027;;OK;;2
+JAT-01;Sofá Jatobá;2 lugares;180 × 95 × 80;Couro;Couro;Couro natural semianilina;15900,00;04/01/2027;;OK;;2
+JAT-02;Sofá Jatobá;3 lugares;220 × 95 × 80;Grade 1;Tecido;Linho misto e algodão;12950,00;04/01/2027;;OK;;2
+JAT-02;Sofá Jatobá;3 lugares;220 × 95 × 80;Grade 2;Tecido;Bouclé e chenille;1389,00;04/01/2027;;Revisar;"Valor fora do padrão da linha (mediana R$ 15.210,00): R$ 1.389,00 é menos da metade dos demais. Provável erro de digitação/vírgula no PDF; confirmar com o fornecedor.";2
+JAT-02;Sofá Jatobá;3 lugares;220 × 95 × 80;Grade 3;Tecido;Veludo;15210,00;04/01/2027;;OK;;2
+JAT-02;Sofá Jatobá;3 lugares;220 × 95 × 80;Grade 4;Tecido;Linho puro;16240,00;04/01/2027;;OK;;2
+JAT-02;Sofá Jatobá;3 lugares;220 × 95 × 80;Couro;Couro;Couro natural semianilina;20850,00;04/01/2027;;OK;;2
+JAT-03;Sofá Jatobá;3 lugares com chaise;280 × 160 × 80;Grade 1;Tecido;Linho misto e algodão;17480,00;04/01/2027;;OK;;2
+JAT-03;Sofá Jatobá;3 lugares com chaise;280 × 160 × 80;Grade 2;Tecido;Bouclé e chenille;18750,00;04/01/2027;;OK;;2
+JAT-03;Sofá Jatobá;3 lugares com chaise;280 × 160 × 80;Grade 3;Tecido;Veludo;20530,00;04/01/2027;;OK;;2
+JAT-03;Sofá Jatobá;3 lugares com chaise;280 × 160 × 80;Grade 4;Tecido;Linho puro;21920,00;04/01/2027;;OK;;2
+JAT-03;Sofá Jatobá;3 lugares com chaise;280 × 160 × 80;Couro;Couro;Couro natural semianilina;28140,00;04/01/2027;;OK;;2
+CAM-01;Poltrona Cambará;Única;78 × 82 × 95;Grade 1;Tecido;Linho misto e algodão;4290,00;04/01/2027;;OK;;2
+CAM-01;Poltrona Cambará;Única;78 × 82 × 95;Grade 2;Tecido;Bouclé e chenille;4580,00;04/01/2027;;OK;;2
+CAM-01;Poltrona Cambará;Única;78 × 82 × 95;Grade 3;Tecido;Veludo;5040,00;04/01/2027;;OK;;2
+CAM-01;Poltrona Cambará;Única;78 × 82 × 95;Grade 4;Tecido;Linho puro;;04/01/2027;;Indisponível;Traço no PDF: combinação não é vendida.;2
+CAM-01;Poltrona Cambará;Única;78 × 82 × 95;Couro;Couro;Couro natural semianilina;7940,00;04/01/2027;;Corrigido pela errata;"Valor impresso na tabela: R$ 7.490,00; errata da própria tabela (pág. 4) fixa R$ 7.940,00.";2
+ING-01;Poltrona Ingá;Com braços;75 × 80 × 78;Grade 1;Tecido;Linho misto e algodão;3690,00;04/01/2027;;OK;;2
+ING-01;Poltrona Ingá;Com braços;75 × 80 × 78;Grade 2;Tecido;Bouclé e chenille;3940,00;04/01/2027;;OK;;2
+ING-01;Poltrona Ingá;Com braços;75 × 80 × 78;Grade 3;Tecido;Veludo;4340,00;04/01/2027;;OK;;2
+ING-01;Poltrona Ingá;Com braços;75 × 80 × 78;Grade 4;Tecido;Linho puro;4630,00;04/01/2027;;OK;;2
+ING-01;Poltrona Ingá;Com braços;75 × 80 × 78;Couro;Couro;Couro natural semianilina;5950,00;04/01/2027;;OK;;2
+ING-02;Poltrona Ingá;Sem braços;62 × 80 × 78;Grade 1;Tecido;Linho misto e algodão;3150,00;04/01/2027;;OK;;2
+ING-02;Poltrona Ingá;Sem braços;62 × 80 × 78;Grade 2;Tecido;Bouclé e chenille;3360,00;04/01/2027;;OK;;2
+ING-02;Poltrona Ingá;Sem braços;62 × 80 × 78;Grade 3;Tecido;Veludo;3700,00;04/01/2027;;OK;;2
+ING-02;Poltrona Ingá;Sem braços;62 × 80 × 78;Grade 4;Tecido;Linho puro;3950,00;04/01/2027;;OK;;2
+ING-02;Poltrona Ingá;Sem braços;62 × 80 × 78;Couro;Couro;Couro natural semianilina;5080,00;04/01/2027;;OK;;2
+ARO-01;Chaise Aroeira;Única;165 × 70 × 85;Grade 1;Tecido;Linho misto e algodão;6120,00;04/01/2027;;OK;;2
+ARO-01;Chaise Aroeira;Única;165 × 70 × 85;Grade 2;Tecido;Bouclé e chenille;6540,00;04/01/2027;;OK;;2
+ARO-01;Chaise Aroeira;Única;165 × 70 × 85;Grade 3;Tecido;Veludo;7200,00;04/01/2027;;OK;;2
+ARO-01;Chaise Aroeira;Única;165 × 70 × 85;Grade 4;Tecido;Linho puro;7690,00;04/01/2027;;OK;;2
+ARO-01;Chaise Aroeira;Única;165 × 70 × 85;Couro;Couro;Couro natural semianilina;9880,00;04/01/2027;;OK;;2
+IPE-01;Sofá Ipê;Módulo de canto;100 × 100 × 75;Grade 1;Tecido;Linho misto e algodão;5980,00;04/01/2027;;OK;;2
+IPE-01;Sofá Ipê;Módulo de canto;100 × 100 × 75;Grade 2;Tecido;Bouclé e chenille;6390,00;04/01/2027;;OK;;2
+IPE-01;Sofá Ipê;Módulo de canto;100 × 100 × 75;Grade 3;Tecido;Veludo;7040,00;04/01/2027;;OK;;2
+IPE-01;Sofá Ipê;Módulo de canto;100 × 100 × 75;Grade 4;Tecido;Linho puro;7510,00;04/01/2027;;OK;;2
+IPE-01;Sofá Ipê;Módulo de canto;100 × 100 × 75;Couro;Couro;Couro natural semianilina;;04/01/2027;;Sem preço (sob consulta);PDF diz 'sob consulta': pedir preço ao fornecedor.;2
+IPE-02;Sofá Ipê;Módulo central;90 × 100 × 75;Grade 1;Tecido;Linho misto e algodão;4870,00;04/01/2027;;OK;;2
+IPE-02;Sofá Ipê;Módulo central;90 × 100 × 75;Grade 2;Tecido;Bouclé e chenille;5200,00;04/01/2027;;OK;;2
+IPE-02;Sofá Ipê;Módulo central;90 × 100 × 75;Grade 3;Tecido;Veludo;5730,00;04/01/2027;;OK;;2
+IPE-02;Sofá Ipê;Módulo central;90 × 100 × 75;Grade 4;Tecido;Linho puro;6110,00;04/01/2027;;OK;;2
+IPE-02;Sofá Ipê;Módulo central;90 × 100 × 75;Couro;Couro;Couro natural semianilina;7860,00;04/01/2027;;OK;;2
+IPE-03;Sofá Ipê;Módulo chaise;90 × 160 × 75;Grade 1;Tecido;Linho misto e algodão;6640,00;04/01/2027;;OK;;3
+IPE-03;Sofá Ipê;Módulo chaise;90 × 160 × 75;Grade 2;Tecido;Bouclé e chenille;7090,00;04/01/2027;;OK;;3
+IPE-03;Sofá Ipê;Módulo chaise;90 × 160 × 75;Grade 3;Tecido;Veludo;7810,00;04/01/2027;;OK;;3
+IPE-03;Sofá Ipê;Módulo chaise;90 × 160 × 75;Grade 4;Tecido;Linho puro;8340,00;04/01/2027;;OK;;3
+IPE-03;Sofá Ipê;Módulo chaise;90 × 160 × 75;Couro;Couro;Couro natural semianilina;10720,00;04/01/2027;;OK;;3
+IPE-04;Sofá Ipê;Pufe do módulo;90 × 90 × 42;Grade 1;Tecido;Linho misto e algodão;2380,00;04/01/2027;;OK;;3
+IPE-04;Sofá Ipê;Pufe do módulo;90 × 90 × 42;Grade 2;Tecido;Bouclé e chenille;2540,00;04/01/2027;;OK;;3
+IPE-04;Sofá Ipê;Pufe do módulo;90 × 90 × 42;Grade 3;Tecido;Veludo;2800,00;04/01/2027;;OK;;3
+IPE-04;Sofá Ipê;Pufe do módulo;90 × 90 × 42;Grade 4;Tecido;Linho puro;2990,00;04/01/2027;;OK;;3
+IPE-04;Sofá Ipê;Pufe do módulo;90 × 90 × 42;Couro;Couro;Couro natural semianilina;3840,00;04/01/2027;;OK;;3
+PER-01;Sofá Peroba;2 lugares;170 × 90 × 82;Grade 1;Tecido;Linho misto e algodão;8640,00;04/01/2027;;OK;;3
+PER-01;Sofá Peroba;2 lugares;170 × 90 × 82;Grade 2;Tecido;Bouclé e chenille;9230,00;04/01/2027;;OK;;3
+PER-01;Sofá Peroba;2 lugares;170 × 90 × 82;Grade 3;Tecido;Veludo;10170,00;04/01/2027;;OK;;3
+PER-01;Sofá Peroba;2 lugares;170 × 90 × 82;Grade 4;Tecido;Linho puro;10860,00;04/01/2027;;OK;;3
+PER-01;Sofá Peroba;2 lugares;170 × 90 × 82;Couro;Couro;Couro natural semianilina;13960,00;04/01/2027;;OK;;3
+PER-02;Sofá Peroba;3 lugares;210 × 90 × 82;Grade 1;Tecido;Linho misto e algodão;10980,00;04/01/2027;;OK;;3
+PER-02;Sofá Peroba;3 lugares;210 × 90 × 82;Grade 2;Tecido;Bouclé e chenille;11730,00;04/01/2027;;OK;;3
+PER-02;Sofá Peroba;3 lugares;210 × 90 × 82;Grade 3;Tecido;Veludo;12920,00;04/01/2027;;OK;;3
+PER-02;Sofá Peroba;3 lugares;210 × 90 × 82;Grade 4;Tecido;Linho puro;13800,00;04/01/2027;;OK;;3
+PER-02;Sofá Peroba;3 lugares;210 × 90 × 82;Couro;Couro;Couro natural semianilina;17730,00;04/01/2027;;OK;;3
+SEI-01;Pufe Seixo;Redondo Ø 50;50 × 50 × 42;Grade 1;Tecido;Linho misto e algodão;1240,00;04/01/2027;;OK;;3
+SEI-01;Pufe Seixo;Redondo Ø 50;50 × 50 × 42;Grade 2;Tecido;Bouclé e chenille;1320,00;04/01/2027;;OK;;3
+SEI-01;Pufe Seixo;Redondo Ø 50;50 × 50 × 42;Grade 3;Tecido;Veludo;1460,00;04/01/2027;;OK;;3
+SEI-01;Pufe Seixo;Redondo Ø 50;50 × 50 × 42;Grade 4;Tecido;Linho puro;1560,00;04/01/2027;;OK;;3
+SEI-01;Pufe Seixo;Redondo Ø 50;50 × 50 × 42;Couro;Couro;Couro natural semianilina;2010,00;04/01/2027;;OK;;3
+SEI-02;Pufe Seixo;Redondo Ø 70;70 × 70 × 42;Grade 1;Tecido;Linho misto e algodão;1690,00;04/01/2027;;OK;;3
+SEI-02;Pufe Seixo;Redondo Ø 70;70 × 70 × 42;Grade 2;Tecido;Bouclé e chenille;1800,00;04/01/2027;;OK;;3
+SEI-02;Pufe Seixo;Redondo Ø 70;70 × 70 × 42;Grade 3;Tecido;Veludo;1990,00;04/01/2027;;OK;;3
+SEI-02;Pufe Seixo;Redondo Ø 70;70 × 70 × 42;Grade 4;Tecido;Linho puro;2120,00;04/01/2027;;OK;;3
+SEI-02;Pufe Seixo;Redondo Ø 70;70 × 70 × 42;Couro;Couro;Couro natural semianilina;2730,00;04/01/2027;;OK;;3
+BAS-180;Mesa de jantar Basalto;;180 × 90 × 76;Freijó;Acabamento;;6850,00;04/01/2027;;OK;;4
+BAS-180;Mesa de jantar Basalto;;180 × 90 × 76;Nogueira;Acabamento;;7320,00;04/01/2027;;OK;;4
+BAS-180;Mesa de jantar Basalto;;180 × 90 × 76;Laca off-white;Acabamento;;6240,00;04/01/2027;;OK;;4
+BAS-220;Mesa de jantar Basalto;;220 × 100 × 76;Freijó;Acabamento;;8190,00;04/01/2027;;OK;;4
+BAS-220;Mesa de jantar Basalto;;220 × 100 × 76;Nogueira;Acabamento;;8760,00;04/01/2027;;OK;;4
+BAS-220;Mesa de jantar Basalto;;220 × 100 × 76;Laca off-white;Acabamento;;7450,00;04/01/2027;;OK;;4
+SAL-01;Cadeira Sálvia;;48 × 55 × 82;Freijó, tecido Grade 1;Acabamento + estofado;;1890,00;04/01/2027;;OK;;4
+SAL-01;Cadeira Sálvia;;48 × 55 × 82;Freijó, tecido Grade 2;Acabamento + estofado;;2040,00;04/01/2027;;OK;;4
+SAL-01;Cadeira Sálvia;;48 × 55 × 82;Freijó, couro;Acabamento + estofado;;2380,00;04/01/2027;;OK;;4
+SAL-01;Cadeira Sálvia;;48 × 55 × 82;Nogueira, tecido Grade 1;Acabamento + estofado;;1990,00;04/01/2027;;OK;;4
+SAL-01;Cadeira Sálvia;;48 × 55 × 82;Nogueira, tecido Grade 2;Acabamento + estofado;;2140,00;04/01/2027;;OK;;4
+SAL-01;Cadeira Sálvia;;48 × 55 × 82;Nogueira, couro;Acabamento + estofado;;2480,00;04/01/2027;;OK;;4
+QUA-45;Mesa lateral Quartzo;;Ø 45 × 55;Mármore branco;Acabamento;;2480,00;04/01/2027;;OK;;4
+QUA-45;Mesa lateral Quartzo;;Ø 45 × 55;Mármore Marquina;Acabamento;;2690,00;04/01/2027;;OK;;4
+QUA-45;Mesa lateral Quartzo;;Ø 45 × 55;Travertino;Acabamento;;2350,00;04/01/2027;31/03/2027;Revisar;"Sai de linha em 31/03/2027; pedidos aceitos até essa data. Valor impresso sem centavos ('R$ 2.350'): possível corte de texto na extração do PDF.";4
+ALE-65;Banqueta Alecrim;Assento a 65 cm (balcão);;Freijó;Acabamento;;1390,00;04/01/2027;31/01/2027;Promoção;"Preço promocional; no PDF aparecem R$ 1.650,00 e R$ 1.390,00 na mesma célula (asterisco). Vale para pedidos até 31/01/2027.";4
+ALE-65;Banqueta Alecrim;Assento a 65 cm (balcão);;Freijó;Acabamento;;1650,00;01/02/2027;;OK (preço regular pós-promoção);Preço regular depois do fim da promoção (confirmado pela errata).;4
+ALE-65;Banqueta Alecrim;Assento a 65 cm (balcão);;Preto fosco;Acabamento;;1480,00;04/01/2027;;OK;;4
+ALE-75;Banqueta Alecrim;Assento a 75 cm (bar);;Freijó;Acabamento;;1720,00;04/01/2027;;OK;;4
+ALE-75;Banqueta Alecrim;Assento a 75 cm (bar);;Preto fosco;Acabamento;;1560,00;04/01/2027;;OK;;4
+ARD-160;Aparador Ardósia;;160 × 45 × 80;Freijó;Acabamento;;5980,00;04/01/2027;;OK;;4
+ARD-160;Aparador Ardósia;;160 × 45 × 80;Nogueira;Acabamento;;6420,00;04/01/2027;;OK;;4
+ARD-160;Aparador Ardósia;;160 × 45 × 80;Laca colorida;Acabamento;;;04/01/2027;;Sem preço (sob consulta);PDF diz 'sob consulta': pedir preço ao fornecedor.;4
+JUC-01;Poltrona Juçara;;80 × 85 × 90;Grade 1;Tecido;Linho misto e algodão;5290,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
+JUC-01;Poltrona Juçara;;80 × 85 × 90;Grade 2;Tecido;Bouclé e chenille;5640,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
+JUC-01;Poltrona Juçara;;80 × 85 × 90;Grade 3;Tecido;Veludo;6180,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
+JUC-01;Poltrona Juçara;;80 × 85 × 90;Grade 4;Tecido;Linho puro;;04/01/2027;;Indisponível;Lançamento 2027 (incluído depois do fechamento da tabela). Traço no PDF: combinação não é vendida.;5
+JUC-01;Poltrona Juçara;;80 × 85 × 90;Couro;Couro;Couro natural semianilina;7350,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
+CAL-01;Mesa de centro Calcário;;100 × 60 × 35;Freijó;Acabamento;;3780,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
+CAL-01;Mesa de centro Calcário;;100 × 60 × 35;Travertino;Acabamento;;4250,00;04/01/2027;;OK;Lançamento 2027 (incluído depois do fechamento da tabela).;5
